@@ -1,0 +1,451 @@
+/* ==========================================================================
+   PaperRoom Design Tokens (getpaperroom.app)
+   Light theme: Lavender Mist (default)
+   Dark theme:  Midnight Violet ([data-theme="dark"] or prefers-color-scheme)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Surfaces --- */
+  --bg: #ffffff;
+  --bg-subtle: #f7f6fb;
+  --surface-elevated: #ffffff;
+  --surface-muted: #efedf7;
+
+  /* --- Ink (Text) --- */
+  --ink: #111118;
+  --ink-2: #4d4f61;
+  --ink-3: #686b7e;
+  --ink-inverse: #ffffff;
+
+  /* --- Borders & Hairlines --- */
+  --line: rgba(17, 17, 24, 0.08);
+  --line-strong: rgba(17, 17, 24, 0.14);
+
+  /* --- Brand Accent (Violet) --- */
+  --accent: #6453c8;
+  --accent-solid: #6453c8;
+  --accent-hover: #5544b8;
+  --accent-soft: rgba(100, 83, 200, 0.095);
+  --accent-border: rgba(100, 83, 200, 0.24);
+  --selection-bg: rgba(100, 83, 200, 0.16);
+  --selection-ink: #111118;
+
+  /* --- Semantic / Status --- */
+  --status-safe-ink: #065f46;
+  --status-safe-bg: #ecfdf5;
+  --status-safe-border: #a7f3d0;
+  --status-secret-ink: #b91c1c;
+  --status-secret-bg: rgba(185, 28, 28, 0.07);
+
+  /* --- Nav CTA (Inverted Pill) --- */
+  --nav-cta-bg: #111118;
+  --nav-cta-ink: #ffffff;
+  --nav-cta-shadow: 0 1px 2px rgba(13, 17, 23, 0.16);
+
+  /* --- Primary & Secondary Buttons --- */
+  --btn-primary-bg: var(--accent-solid);
+  --btn-primary-ink: #ffffff;
+  --btn-primary-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 10px 24px -8px rgba(100, 83, 200, 0.42),
+    0 2px 6px rgba(17, 17, 24, 0.10);
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-ink: #111118;
+  --btn-secondary-border: rgba(17, 17, 24, 0.14);
+
+  /* --- Brand Mark (Doorway Fold) --- */
+  --logo-shell: #111118;
+  --logo-door: #ffffff;
+  --logo-fold: #6453c8;
+
+  /* --- Mac Studio Stage & App Chrome --- */
+  --stage-bg: linear-gradient(150deg, #eeecf8 0%, #dedaf0 52%, #eae7f6 100%);
+  --stage-border: rgba(100, 83, 200, 0.15);
+  --stage-shadow:
+    0 34px 78px -28px rgba(34, 27, 74, 0.20),
+    0 4px 16px -4px rgba(34, 27, 74, 0.07);
+  --menubar-bg: rgba(255, 255, 255, 0.68);
+  --menubar-border: rgba(17, 17, 24, 0.08);
+  --menubar-ink: #4d4f61;
+  --menubar-app-ink: #111118;
+
+  --window-bg: #ffffff;
+  --window-border: rgba(17, 17, 24, 0.11);
+  --window-shadow:
+    0 28px 64px -16px rgba(24, 20, 52, 0.22),
+    0 6px 20px -6px rgba(24, 20, 52, 0.09),
+    0 0 0 0.5px rgba(255, 255, 255, 0.9) inset;
+  --titlebar-bg: linear-gradient(180deg, #fbfafd 0%, #f4f2f9 100%);
+  --search-bg: rgba(255, 255, 255, 0.94);
+  --search-border: rgba(17, 17, 24, 0.14);
+  --search-ink: #686b7e;
+  --kbd-bg: #efedf7;
+  --kbd-ink: #686b7e;
+
+  --toggle-on-bg: #111118;
+  --toggle-on-ink: #ffffff;
+  --toggle-off-bg: #ffffff;
+  --toggle-off-ink: #111118;
+  --toggle-dot-on: #7c6be0;
+  --toggle-dot-off: #cbd5e1;
+  --seg-track-bg: rgba(13, 17, 23, 0.06);
+  --seg-active-bg: #ffffff;
+  --seg-active-ink: #111118;
+  --seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+
+  --sidebar-bg: #f6f5fa;
+  --sidebar-label: #686b7e;
+  --sidebar-item-ink: #4d4f61;
+  --list-bg: #ffffff;
+  --file-selected-bg: #f3f1fb;
+  --file-selected-border: rgba(100, 83, 200, 0.24);
+  --preview-bg: #f8f7fc;
+  --vault-led: #6453c8;
+
+  /* --- Document Sheet (Paper Focal Point — stays light in both themes) --- */
+  --doc-bg: #ffffff;
+  --doc-border: rgba(17, 17, 24, 0.08);
+  --doc-divider: rgba(17, 17, 24, 0.08);
+  --doc-ink: #111118;
+  --doc-ink-muted: #686b7e;
+  --doc-bar: #111118;
+  --doc-bar-note: #686b7e;
+  --doc-shadow: 0 8px 24px -12px rgba(13, 17, 23, 0.11);
+
+  /* --- Vignette & Chips --- */
+  --vignette-bg: #ffffff;
+  --vignette-border: rgba(17, 17, 24, 0.08);
+  --vignette-shadow: 0 4px 14px -8px rgba(13, 17, 23, 0.09);
+  --chip-bg: #efedf7;
+  --chip-ink: #111118;
+  --mode-active-bg: #111118;
+  --mode-active-ink: #ffffff;
+  --export-shadow: 0 2px 8px rgba(100, 83, 200, 0.30);
+
+  /* --- Typography --- */
+  --font-display: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Type Scale --- */
+  --text-hero: 60px;
+  --text-h2: 44px;
+  --text-h3: 20px;
+  --text-lead: 18px;
+  --text-body: 17px;
+  --text-ui: 14px;
+  --text-sm: 13px;
+  --text-xs: 12px;
+  --text-mono-sm: 11.5px;
+
+  /* --- Layout & Spacing --- */
+  --container-wide: 1240px;
+  --container-section: 1160px;
+  --gutter: 32px;
+  --section-pad-y: 116px;
+
+  /* --- Radii --- */
+  --radius-pill: 999px;
+  --radius-stage: 24px;
+  --radius-card: 20px;
+  --radius-window: 14px;
+  --radius-vignette: 12px;
+  --radius-doc: 10px;
+  --radius-row: 9px;
+  --radius-control: 8px;
+  --radius-chip: 7px;
+  --radius-badge: 6px;
+  --radius-kbd: 4px;
+  --radius-bar: 3px;
+}
+
+/* ==========================================================================
+   Dark Theme: Midnight Violet
+   Applies via [data-theme="dark"] OR OS preference when not forced to light
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d0f12;
+  --bg-subtle: #14171d;
+  --surface-elevated: #1c1f29;
+  --surface-muted: #262938;
+
+  --ink: #f3f4f6;
+  --ink-2: #a0a7b4;
+  --ink-3: #8b93a2;
+  --ink-inverse: #0d0f12;
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  --accent: #8b7cf6;
+  --accent-solid: #7363d4;
+  --accent-hover: #8373e2;
+  --accent-soft: rgba(139, 124, 246, 0.14);
+  --accent-border: rgba(139, 124, 246, 0.30);
+  --selection-bg: rgba(139, 124, 246, 0.28);
+  --selection-ink: #ffffff;
+
+  --status-safe-ink: #14532d;
+  --status-safe-bg: #ecfdf5;
+  --status-safe-border: #a7f3d0;
+  --status-secret-ink: #b91c1c;
+  --status-secret-bg: rgba(185, 28, 28, 0.09);
+
+  --nav-cta-bg: #f3f2f8;
+  --nav-cta-ink: #0d0f12;
+  --nav-cta-shadow: 0 1px 2px rgba(0, 0, 0, 0.40);
+
+  --btn-primary-bg: var(--accent-solid);
+  --btn-primary-ink: #ffffff;
+  --btn-primary-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 12px 28px -8px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(139, 124, 246, 0.28);
+  --btn-secondary-bg: #1c1f29;
+  --btn-secondary-ink: #f3f4f6;
+  --btn-secondary-border: rgba(255, 255, 255, 0.14);
+
+  --logo-shell: #f3f2f8;
+  --logo-door: #0d0f12;
+  --logo-fold: #8b7cf6;
+
+  --stage-bg: linear-gradient(155deg, #21222e 0%, #15161f 52%, #1b1c27 100%);
+  --stage-border: rgba(255, 255, 255, 0.10);
+  --stage-shadow:
+    0 40px 90px -24px rgba(0, 0, 0, 0.72),
+    0 4px 18px -4px rgba(0, 0, 0, 0.45);
+  --menubar-bg: rgba(18, 20, 28, 0.78);
+  --menubar-border: rgba(255, 255, 255, 0.08);
+  --menubar-ink: #b4bcc9;
+  --menubar-app-ink: #f3f4f6;
+
+  --window-bg: #161821;
+  --window-border: rgba(255, 255, 255, 0.11);
+  --window-shadow:
+    0 30px 70px -16px rgba(0, 0, 0, 0.75),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
+  --titlebar-bg: linear-gradient(180deg, #1e202b 0%, #181a24 100%);
+  --search-bg: rgba(13, 15, 18, 0.72);
+  --search-border: rgba(255, 255, 255, 0.10);
+  --search-ink: #8b93a2;
+  --kbd-bg: rgba(255, 255, 255, 0.08);
+  --kbd-ink: #9ca3af;
+
+  --toggle-on-bg: #222534;
+  --toggle-on-ink: #f3f4f6;
+  --toggle-off-bg: #14171c;
+  --toggle-off-ink: #9ca3af;
+  --toggle-dot-on: #8b7cf6;
+  --toggle-dot-off: #4b5563;
+  --seg-track-bg: rgba(255, 255, 255, 0.06);
+  --seg-active-bg: #2a2d3e;
+  --seg-active-ink: #f3f4f6;
+  --seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.40);
+
+  --sidebar-bg: #12141c;
+  --sidebar-label: #8b93a2;
+  --sidebar-item-ink: #b4bcc9;
+  --list-bg: #161821;
+  --file-selected-bg: rgba(139, 124, 246, 0.11);
+  --file-selected-border: rgba(139, 124, 246, 0.30);
+  --preview-bg: #101219;
+  --vault-led: #8b7cf6;
+
+  /* Bright warm-white paper sheet stays the focal point in dark mode */
+  --doc-bg: #fdfcf9;
+  --doc-border: rgba(255, 255, 255, 0.22);
+  --doc-divider: rgba(15, 18, 24, 0.10);
+  --doc-ink: #111318;
+  --doc-ink-muted: #5f6672;
+  --doc-bar: #0d0f12;
+  --doc-bar-note: #5f6672;
+  --doc-shadow:
+    0 20px 50px -12px rgba(0, 0, 0, 0.72),
+    0 0 28px -8px rgba(253, 252, 249, 0.14);
+
+  --vignette-bg: #1c1f29;
+  --vignette-border: rgba(255, 255, 255, 0.09);
+  --vignette-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.50);
+  --chip-bg: #262938;
+  --chip-ink: #d1d5db;
+  --mode-active-bg: #f3f2f8;
+  --mode-active-ink: #0d0f12;
+  --export-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #0d0f12;
+    --bg-subtle: #14171d;
+    --surface-elevated: #1c1f29;
+    --surface-muted: #262938;
+
+    --ink: #f3f4f6;
+    --ink-2: #a0a7b4;
+    --ink-3: #8b93a2;
+    --ink-inverse: #0d0f12;
+
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+
+    --accent: #8b7cf6;
+    --accent-solid: #7363d4;
+    --accent-hover: #8373e2;
+    --accent-soft: rgba(139, 124, 246, 0.14);
+    --accent-border: rgba(139, 124, 246, 0.30);
+    --selection-bg: rgba(139, 124, 246, 0.28);
+    --selection-ink: #ffffff;
+
+    --status-safe-ink: #14532d;
+    --status-safe-bg: #ecfdf5;
+    --status-safe-border: #a7f3d0;
+    --status-secret-ink: #b91c1c;
+    --status-secret-bg: rgba(185, 28, 28, 0.09);
+
+    --nav-cta-bg: #f3f2f8;
+    --nav-cta-ink: #0d0f12;
+    --nav-cta-shadow: 0 1px 2px rgba(0, 0, 0, 0.40);
+
+    --btn-primary-bg: var(--accent-solid);
+    --btn-primary-ink: #ffffff;
+    --btn-primary-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.16) inset,
+      0 12px 28px -8px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(139, 124, 246, 0.28);
+    --btn-secondary-bg: #1c1f29;
+    --btn-secondary-ink: #f3f4f6;
+    --btn-secondary-border: rgba(255, 255, 255, 0.14);
+
+    --logo-shell: #f3f2f8;
+    --logo-door: #0d0f12;
+    --logo-fold: #8b7cf6;
+
+    --stage-bg: linear-gradient(155deg, #21222e 0%, #15161f 52%, #1b1c27 100%);
+    --stage-border: rgba(255, 255, 255, 0.10);
+    --stage-shadow:
+      0 40px 90px -24px rgba(0, 0, 0, 0.72),
+      0 4px 18px -4px rgba(0, 0, 0, 0.45);
+    --menubar-bg: rgba(18, 20, 28, 0.78);
+    --menubar-border: rgba(255, 255, 255, 0.08);
+    --menubar-ink: #b4bcc9;
+    --menubar-app-ink: #f3f4f6;
+
+    --window-bg: #161821;
+    --window-border: rgba(255, 255, 255, 0.11);
+    --window-shadow:
+      0 30px 70px -16px rgba(0, 0, 0, 0.75),
+      0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
+    --titlebar-bg: linear-gradient(180deg, #1e202b 0%, #181a24 100%);
+    --search-bg: rgba(13, 15, 18, 0.72);
+    --search-border: rgba(255, 255, 255, 0.10);
+    --search-ink: #8b93a2;
+    --kbd-bg: rgba(255, 255, 255, 0.08);
+    --kbd-ink: #9ca3af;
+
+    --toggle-on-bg: #222534;
+    --toggle-on-ink: #f3f4f6;
+    --toggle-off-bg: #14171c;
+    --toggle-off-ink: #9ca3af;
+    --toggle-dot-on: #8b7cf6;
+    --toggle-dot-off: #4b5563;
+    --seg-track-bg: rgba(255, 255, 255, 0.06);
+    --seg-active-bg: #2a2d3e;
+    --seg-active-ink: #f3f4f6;
+    --seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.40);
+
+    --sidebar-bg: #12141c;
+    --sidebar-label: #8b93a2;
+    --sidebar-item-ink: #b4bcc9;
+    --list-bg: #161821;
+    --file-selected-bg: rgba(139, 124, 246, 0.11);
+    --file-selected-border: rgba(139, 124, 246, 0.30);
+    --preview-bg: #101219;
+    --vault-led: #8b7cf6;
+
+    --doc-bg: #fdfcf9;
+    --doc-border: rgba(255, 255, 255, 0.22);
+    --doc-divider: rgba(15, 18, 24, 0.10);
+    --doc-ink: #111318;
+    --doc-ink-muted: #5f6672;
+    --doc-bar: #0d0f12;
+    --doc-bar-note: #5f6672;
+    --doc-shadow:
+      0 20px 50px -12px rgba(0, 0, 0, 0.72),
+      0 0 28px -8px rgba(253, 252, 249, 0.14);
+
+    --vignette-bg: #1c1f29;
+    --vignette-border: rgba(255, 255, 255, 0.09);
+    --vignette-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.50);
+    --chip-bg: #262938;
+    --chip-ink: #d1d5db;
+    --mode-active-bg: #f3f2f8;
+    --mode-active-ink: #0d0f12;
+    --export-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ==========================================================================
+   Base Reset & Typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+/* Crisp full-stop kerning across all DM Sans headings */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  color: var(--ink);
+}
+
+code,
+kbd,
+pre,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

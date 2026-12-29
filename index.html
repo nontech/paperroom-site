@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperRoom: Your document vault, on your Mac</title>
+  <meta name="description" content="PaperRoom watches the folders you choose on your Mac. It names, groups and redacts your files, then gets them ready for any AI.">
+  <link rel="canonical" href="https://getpaperroom.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://getpaperroom.app/">
+  <meta property="og:title" content="Your document vault, on your Mac. Ready for any AI.">
+  <meta property="og:description" content="Give AI your documents. Not your secrets.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Apply the saved theme before first paint, so the page never flashes. -->
+  <script>try { var t = localStorage.getItem("paperroom-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" id="top">
+      <!-- Logo mark ("Clean cut"). To swap it, replace this SVG and assets/favicon.svg. -->
+      <svg width="28" height="28" viewBox="13 12 72 72" fill="none" aria-hidden="true"><path fill="var(--accent)" fill-rule="evenodd" d="M20 16a4 4 0 0 1 4-4H53a23 23 0 0 1 0 46H38V80a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4ZM38 28V42H53a7 7 0 0 0 0-14Z"></path><path fill="var(--ink)" d="M43 63H62.5L77.5 80.6A2 2 0 0 1 76 84H60.5a5 5 0 0 1-3.8-1.8Z"></path></svg>
+      <span class="brand-name">PaperRoom</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#problem">Why PaperRoom</a>
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" hidden>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.2v1.4M8 13.4v1.4M1.2 8h1.4M13.4 8h1.4M3.2 3.2l1 1M11.8 11.8l1 1M3.2 12.8l1-1M11.8 4.2l1-1"/></svg>
+      </button>
+      <a class="nav-cta" href="#early-access">Get early access</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero">
+      <h1>Your document vault, on your Mac.<br><span class="accent">Ready for any AI.</span></h1>
+      <p class="hero-lead">PaperRoom watches the folders you choose on your Mac. It names, groups and redacts your files, then gets them ready for ChatGPT, Claude, Gemini, Grok or any AI.</p>
+      <p class="hero-promise"><strong>1-click local redaction.</strong> Remove IBANs, passport numbers and addresses before a file leaves your Mac.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#early-access">Get early access, $12.99 once</a>
+        <p class="hero-meta">Works offline · No account · Nothing leaves your Mac</p>
+      </div>
+    </header>
+
+    <section class="stage-wrap" aria-label="The PaperRoom app">
+      <div class="mac-stage">
+        <div class="mac-menubar" aria-hidden="true">
+          <div class="menubar-left"><span class="menubar-app">PaperRoom</span><span class="menu-item">File</span><span class="menu-item">Folders</span><span class="menu-item">Sets</span><span class="menu-item">Redaction</span></div>
+          <div class="menubar-right"><span>100% Local</span><span>Tue Dec 29 13:41</span></div>
+        </div>
+        <div class="app-window">
+          <div class="app-titlebar">
+            <div class="traffic" aria-hidden="true"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="search-field" aria-hidden="true"><span>Search inside 48 files…</span><span class="kbd">⌘K</span></div>
+            <div class="toolbar-controls">
+              <button class="redact-toggle" id="redactToggle" data-active="true" aria-pressed="true" type="button"><span class="redact-dot"></span><span id="redactLabel">Redaction On</span></button>
+              <div class="seg-control" aria-hidden="true"><span class="seg-item">Files</span><span class="seg-item active">Merged PDF</span><span class="seg-item">Markdown</span></div>
+            </div>
+          </div>
+          <div class="app-body">
+            <div class="pane-sidebar">
+              <div>
+              <div class="side-group">
+              <div class="side-label">Watched Folders</div>
+              <div class="side-item"><span class="left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.3 1.5H12.5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7Z"/></svg>All Files</span><span class="side-count">48</span></div>
+              <div class="side-item"><span class="left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.3 1.5H12.5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7Z"/></svg>Downloads</span><span class="side-count">31</span></div>
+              <div class="side-item"><span class="left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.3 1.5H12.5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7Z"/></svg>Documents</span><span class="side-count">17</span></div>
+              </div>
+              <div class="side-group">
+              <div class="side-label">Sets</div>
+              <div class="side-item active"><span class="left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M5.5 6.5h5M5.5 9.5h3.5"/></svg>Visa Pack</span><span class="side-count">6</span></div>
+              <div class="side-item"><span class="left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M5.5 6.5h5M5.5 9.5h3.5"/></svg>2026 Taxes</span><span class="side-count">11</span></div>
+              <div class="side-item"><span class="left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M5.5 6.5h5M5.5 9.5h3.5"/></svg>Apartment Search</span><span class="side-count">4</span></div>
+              <div class="side-item"><span class="left"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M5.5 6.5h5M5.5 9.5h3.5"/></svg>2026 Payslips</span><span class="side-count">3</span></div>
+              </div>
+              </div>
+              <div class="vault-badge"><span class="vault-led"></span><span>On-device · 2 folders</span></div>
+            </div>
+            <div class="pane-list">
+              <div class="list-head"><div class="list-title">Visa Pack</div><span>6 files</span></div>
+            <div class="file-row selected">
+              <div class="file-name">2026-03 Payslip Muster.pdf</div>
+              <div class="file-sub"><span>from scan_0042.pdf</span><span class="file-tag">3 redacted</span></div>
+            </div>
+            <div class="file-row">
+              <div class="file-name">2026-02 Payslip Muster.pdf</div>
+              <div class="file-sub"><span>2 pages · searchable</span><span class="file-tag">3 redacted</span></div>
+            </div>
+            <div class="file-row">
+              <div class="file-name">2025-11 Residence Permit.pdf</div>
+              <div class="file-sub"><span>1 page · OCR</span><span class="file-tag">2 redacted</span></div>
+            </div>
+            <div class="file-row">
+              <div class="file-name">2025-09 Meldebestaetigung.pdf</div>
+              <div class="file-sub"><span>1 page · OCR</span><span class="file-tag">1 redacted</span></div>
+            </div>
+            <div class="file-row">
+              <div class="file-name">2025-06 Employment Contract.pdf</div>
+              <div class="file-sub"><span>8 pages · PDF</span><span class="file-tag">2 redacted</span></div>
+            </div>
+            </div>
+            <div class="pane-preview">
+              <div class="doc-sheet" id="docSheet">
+                <div class="doc-top">
+                  <div>
+                    <div class="doc-title">2026-03 Payslip Muster.pdf</div>
+                    <div class="doc-sub">Entgeltabrechnung · March 2026 · Original untouched</div>
+                  </div>
+                  <span class="doc-pill" id="docPill" aria-live="polite">3 secrets deleted</span>
+                </div>
+                <div class="doc-grid">
+                <div class="doc-k">Employer</div>
+                <div class="doc-v">Muster GmbH, Berlin</div>
+                <div class="doc-k">Pay period</div>
+                <div class="doc-v">01.03.2026 – 31.03.2026</div>
+                <div class="doc-k">Gross salary</div>
+                <div class="doc-v">4.000,00 EUR</div>
+                <div class="doc-k">IBAN</div>
+                <div class="doc-v"><span class="bar" style="--w: 196"></span><span class="bar-note">deleted</span><span class="secret-text">DE89 3704 0044 0532 0130 00</span></div>
+                <div class="doc-k">Steuer-ID</div>
+                <div class="doc-v"><span class="bar" style="--w: 132"></span><span class="bar-note">deleted</span><span class="secret-text">86 095 742 719</span></div>
+                <div class="doc-k">Address</div>
+                <div class="doc-v"><span class="bar" style="--w: 174"></span><span class="bar-note">deleted</span><span class="secret-text">Musterstraße 12, 10115 Berlin</span></div>
+                </div>
+              </div>
+              <div class="preview-footer">
+                <div class="preview-stats">6 files · 14 pages · ~4,200 tokens · Originals untouched</div>
+                <span class="export-btn" aria-hidden="true">Drag to any AI <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="problem-grid">
+        <div>
+          <h2 class="section-h2">You've done this dance before.</h2>
+          <p class="problem-p">You need help with a visa letter, a tax question or a contract. So you dig through Downloads for the right PDFs, open each one to check it, merge a few, wonder whether your IBAN should really go to a chatbot, upload everything, and hit the file limit. Next week, in a different AI, you do it all again.</p>
+          <p class="problem-kicker">AI tools trap your files in separate silos. PaperRoom gives them one home on your Mac, so every AI gets exactly the files it needs, and nothing more.</p>
+        </div>
+        <div class="familiar-box">
+          <h3 class="familiar-title">Sound familiar?</h3>
+          <ul class="familiar-list">
+            <li><span class="familiar-num">01</span><span>The file you need is stuck inside an AI's project folder, and you can't find it on your Mac.</span></li>
+            <li><span class="familiar-num">02</span><span>You've downloaded the same payslip three times for three different AIs.</span></li>
+            <li><span class="familiar-num">03</span><span>Every AI wants its own upload, its own limits and its own slice of your files.</span></li>
+            <li><span class="familiar-num">04</span><span>You hesitate before pasting a passport scan into a chatbot.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how">
+      <div class="steps-header">
+        <h2 class="section-h2">A room for every file.<br />Three steps to any AI.</h2>
+      </div>
+      <div class="steps-rail">
+        <div class="step-panel">
+          <div>
+            <div class="step-num">Step 01</div>
+            <h3>Bring your files in.</h3>
+            <p>Point PaperRoom at a folder. Scans become searchable, and files get names you can read, like "2026-03 Payslip Muster.pdf".</p>
+          </div>
+          <div class="vignette" aria-hidden="true">
+            <div class="v-old">scan_0042.pdf</div>
+            <div class="v-new"><span class="v-arrow"><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></span> 2026-03 Payslip Muster.pdf</div>
+          </div>
+        </div>
+
+        <div class="step-panel">
+          <div>
+            <div class="step-num">Step 02</div>
+            <h3>Pick what this AI should see.</h3>
+            <p>Save sets like <em>Visa Pack</em> or <em>2026 Taxes</em>. One file can sit in many sets without being copied.</p>
+          </div>
+          <div class="vignette" aria-hidden="true">
+            <div class="v-chips">
+              <span class="v-chip on">Visa Pack · 6</span>
+              <span class="v-chip">2026 Taxes · 11</span>
+              <span class="v-chip">Payslips · 3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-panel">
+          <div>
+            <div class="step-num">Step 03</div>
+            <h3>Hand it over your way.</h3>
+            <p>Send the files as they are, merge them into one PDF, or turn them into Markdown to use fewer AI credits. Redaction is one click whichever way you choose.</p>
+          </div>
+          <div class="vignette" aria-hidden="true">
+            <div class="v-export">
+              <div class="v-modes">
+                <span>Files</span>
+                <span class="on">Merged PDF</span>
+                <span>Markdown</span>
+              </div>
+              <span class="v-redacted">Redacted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="feature-lead">
+        <div>
+          <h2 class="section-h2" id="features-title">Give AI your documents. <br>Not your secrets.</h2>
+          <p>With one click, PaperRoom removes IBANs, passport numbers and addresses from the copy you send. The text is deleted, not hidden, and a black bar marks where it was. Your originals stay safe and complete in your vault.</p>
+        </div>
+        <div class="pair" aria-hidden="true">
+          <div><div class="pair-cap">In your vault</div><div class="doc-sheet">
+            <div class="pair-title">Payslip 2026-03</div>
+            <div><div class="pair-k">IBAN</div><div class="pair-v">DE89 3704 0044</div></div>
+            <div><div class="pair-k">Passport number</div><div class="pair-v">C01X00T47</div></div>
+            <div><div class="pair-k">Address</div><div class="pair-v">Musterstraße 12</div></div>
+          </div></div>
+          <div><div class="pair-cap">The copy you send</div><div class="doc-sheet">
+            <div class="pair-title">Payslip 2026-03</div>
+            <div><div class="pair-k">IBAN</div><div class="pair-v"><span class="bar" style="width: 118px"></span></div></div>
+            <div><div class="pair-k">Passport number</div><div class="pair-v"><span class="bar" style="width: 84px"></span></div></div>
+            <div><div class="pair-k">Address</div><div class="pair-v"><span class="bar" style="width: 108px"></span></div></div>
+          </div></div>
+        </div>
+      </div>
+      <ul class="feature-list">
+        <li class="feature-row">
+          <h3>Names that make sense.</h3>
+          <p>"scan_0042.pdf" becomes "2026-03 Payslip Muster.pdf". German and English documents both work.</p>
+          <div class="vignette" aria-hidden="true"><div class="v-old">scan_0108.pdf</div><div class="v-new"><span class="v-arrow"><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></span>2025-09 Meldebestaetigung.pdf</div></div>
+        </li>
+        <li class="feature-row">
+          <h3>Sets you can reuse.</h3>
+          <p>Build a set once and use it in every AI. Smart sets keep themselves up to date, like "every payslip from 2026".</p>
+          <div class="vignette" aria-hidden="true"><div class="v-chips"><span class="v-chip on">2026 Payslips · 3</span><span class="v-chip">2026 Taxes · 11</span></div></div>
+        </li>
+        <li class="feature-row">
+          <h3>Beats upload limits.</h3>
+          <p>Merge any number of files into one PDF when an AI limits your uploads. Your pages stay exactly as they are, in the order you choose.</p>
+          <div class="vignette" aria-hidden="true"><div class="v-line"><span>6 files · 14 pages</span><span class="v-new"><span class="v-arrow"><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></span>Visa Pack.pdf</span></div></div>
+        </li>
+        <li class="feature-row">
+          <h3>Save on AI credits.</h3>
+          <p>Turn PDFs into lean Markdown, which carries the same text in far fewer tokens.</p>
+          <div class="vignette" aria-hidden="true"><div class="v-md"><span># Payslip March 2026</span><span>Gross salary: 4.000,00 EUR</span><span>IBAN: <b>[IBAN removed]</b></span></div></div>
+        </li>
+        <li class="feature-row">
+          <h3>Know before you send.</h3>
+          <p>PaperRoom estimates the pages and tokens offline, so you can see whether your files will fit an AI's limit.</p>
+          <div class="vignette" aria-hidden="true"><div class="v-line"><span>Visa Pack</span><span class="v-muted">14 pages · ~4,200 tokens</span></div></div>
+        </li>
+        <li class="feature-row">
+          <h3>Find any file.</h3>
+          <p>Search the text inside every PDF and scan in your vault, offline.</p>
+          <div class="vignette" aria-hidden="true"><div class="v-line"><span>Steuer-ID</span><span class="v-muted">4 files</span></div><div class="v-muted v-second">2026-02 Payslip: <span class="v-hit">Steuer-ID</span> 86 095…</div></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <div class="privacy-inner">
+        <div>
+          <h2 class="section-h2">Your Mac does all the work.</h2>
+          <p>Your vault lives on your Mac and nowhere else. PaperRoom has no servers and no account, and it doesn't track you. It uses the text recognition and language tools built into macOS, and a file leaves your Mac only when you drag it out yourself.</p>
+        </div>
+        <div class="desk" aria-hidden="true">
+          <div class="desk-screen">
+            <div class="desk-bar"><span>PaperRoom</span><span>100% Local</span></div>
+            <div class="desk-files">
+              <div class="sheet"><i></i><i></i><i class="short"></i><i></i></div>
+              <div class="sheet"><i></i><i class="short"></i><i></i><i></i></div>
+              <div class="sheet"><i></i><i></i><i></i><i class="short"></i></div>
+              <div class="sheet slot"></div>
+            </div>
+          </div>
+          <div class="sheet out"><i></i><i class="ink"></i><i></i><i class="ink short"></i>
+            <svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.4L9.6 18.5z" fill="#111118" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="price-grid">
+        <h2 class="section-h2">Buy it once.<br>Keep it forever.</h2>
+        <div>
+          <p class="price-line"><strong>$19.99</strong>, or <strong class="now">$12.99</strong> for early birds.</p>
+          <p class="price-note">It includes a year of updates, there's no subscription, and the app keeps working forever.</p>
+          <a class="btn-primary" href="#early-access">Get early access, $12.99 once</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <h2 class="section-h2">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does it use AI?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Mostly not. Renaming, redaction, merging and token counts run on rules and Apple's built-in tools. On macOS 26 with Apple Silicon, Apple's on-device model helps name messy files, and it never goes online.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which AI apps does it work with?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">All of them. A PDF or Markdown file works anywhere you can attach a file.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will it move or delete my files?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Never without asking, and every change can be undone.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the redaction real?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Yes. The text is deleted from the copy you send, not just covered up. Your originals stay untouched in your vault.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will the AI get confused?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">No. The AI sees a black bar, or "[IBAN removed]" in Markdown, so it knows something was taken out and never works from made-up values.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why Markdown?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">It's plain text, so AIs read it with far fewer tokens than a PDF. That means lower costs and more room in each chat.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="early-access">
+      <div class="footer-cta">
+        <h2 class="section-h2">One vault for all files on Mac</h2>
+        <!-- TODO: connect an email provider. Set action to its form URL and delete data-placeholder.
+             Until then script.js blocks the submit, so no address is sent or lost silently. -->
+        <form class="signup" id="signup" action="#" method="post" data-placeholder>
+          <label class="visually-hidden" for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn-primary" type="submit">Join early access</button>
+        </form>
+        <p class="signup-status" id="signupStatus" role="status"></p>
+        <p class="footer-cta-meta">getpaperroom.app · Works offline · No account · Nothing leaves your Mac</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>PaperRoom for macOS</span>
+    <span>Buy once ($19.99, or $12.99 early bird) · Keep forever</span>
+  </footer>
+</body>
+</html>
